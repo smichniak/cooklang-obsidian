@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getSections } from './sectionHelpers';
+import { getSections, normalizeNoteText } from './sectionHelpers';
 
 // Minimal recipe shaped like CooklangRecipe (only fields getSections reads)
 function makeRecipe() {
@@ -78,6 +78,11 @@ describe('getSections', () => {
             'step',
             'Keep it warm.',
         ]);
+    });
+
+    it('removes a repeated note marker after a backslash-created newline', () => {
+        expect(normalizeNoteText('First line\n> second line'))
+            .toBe('First line\nsecond line');
     });
 
     it('collects unique ingredient indices per section in first-seen order', () => {
